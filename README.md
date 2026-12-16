@@ -11,6 +11,7 @@ This repository currently contains exploratory examples in [`main.py`](main.py):
 - Generate two weeks of hourly synthetic demand with an exactly repeating daily pattern.
 - Forecast tomorrow by repeating the previous day's values.
 - Plot demand and save `daily_demand.png`.
+- Build 168-hour → 24-hour supervised windows on the synthetic series and verify no input/target overlap (`windowing.py`).
 - Download the Jena climate dataset and plot hourly temperature, pressure, and air density for the full dataset and the first 480 hours.
 - Save the climate plots as `climate_full.png` and `climate_480_hours.png`.
 
@@ -96,9 +97,9 @@ Open `daily_demand.png` to view the result. With the non-interactive `Agg` backe
 - [x] Generate a predictable daily series and inspect its expected values.
 - [x] Implement a previous-day forecast for the synthetic series.
 - [x] Explore plotting and loading a public climate dataset.
-- [ ] Prepare and audit the course's UCI household electricity dataset.
+- [x] Prepare and audit the course's UCI household electricity dataset (`dataset_audit.py`, provenance in `data/PROVENANCE.md`).
 - [ ] Convert minute-level power into hourly energy with explicit completeness rules.
-- [ ] Define chronological splits and 168-hour input / 24-hour target windows.
+- [ ] Define chronological splits and 168-hour input / 24-hour target windows (windowing prototyped in `windowing.py`; splits pending).
 - [ ] Evaluate previous-day and previous-week baselines on the real dataset.
 - [ ] Train a dense TensorFlow model without leakage.
 - [ ] Compare predictions fairly and write an experiment record and model card.
