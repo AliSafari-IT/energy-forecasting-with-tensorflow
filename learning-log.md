@@ -21,3 +21,13 @@ One entry per study session, following the lesson 2 template.
 - **Mistake, diagnosis and correction:** None blocking. Noted that `data/processed/` is git-ignored, so the provenance *record* lives at `data/PROVENANCE.md` (committed) while artifacts stay local.
 - **Test, chart or run evidence:** Audit output: 2,075,259 rows, 2006-12-16 17:24 → 2010-11-26 21:02, 0 malformed/duplicate/unparseable, 25,979 rows fully missing; SHA-256 recorded in `data/PROVENANCE.md`.
 - **Remaining question and next exercise:** How to handle the ~1.25% fully-missing minutes when aggregating to hourly kWh (lesson 4).
+
+## 2026-12-16 — Lesson 4: Minute-to-hourly energy transformation
+
+- **Time spent:** ~30 min
+- **Learning objective:** Apply the 6-rule transformation contract to convert minute kW to hourly kWh.
+- **Exercise and code commit:** `transform.py` + `data/processed/hourly_energy.csv` (34,589 hours, 34,085 complete, 504 incomplete).
+- **Explanation in my own words:** Parse strictly (semicolon, dd/mm/yyyy), audit ordering/duplicates before aggregating, keep timezone-naive timestamps, convert via `sum(kW/60)` over 60 minutes, mark incomplete hours as missing. The key unit lesson: power (kW) is a rate, energy (kWh) is the amount over time.
+- **Mistake, diagnosis and correction:** None. Initially considered forward-filling incomplete hours, but rule 5 says mark them missing instead — modelling choices like interpolation need separate evaluation.
+- **Test, chart or run evidence:** Transform audit: 2,075,259 minutes → 34,589 hours; 34,085 complete (98.5%), 504 incomplete (1.5%); no duplicates or out-of-order timestamps. Hourly series saved.
+- **Remaining question and next exercise:** How to define train/validation/test splits and exclude windows with missing input/target hours (lesson 5).
