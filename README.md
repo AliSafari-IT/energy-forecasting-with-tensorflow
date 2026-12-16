@@ -98,7 +98,7 @@ Open `daily_demand.png` to view the result. With the non-interactive `Agg` backe
 - [x] Implement a previous-day forecast for the synthetic series.
 - [x] Explore plotting and loading a public climate dataset.
 - [x] Prepare and audit the course's UCI household electricity dataset (`dataset_audit.py`, provenance in `data/PROVENANCE.md`).
-- [ ] Convert minute-level power into hourly energy with explicit completeness rules.
+- [x] Convert minute-level power into hourly energy with explicit completeness rules (`transform.py`, hourly series in `data/processed/`).
 - [ ] Define chronological splits and 168-hour input / 24-hour target windows (windowing prototyped in `windowing.py`; splits pending).
 - [ ] Evaluate previous-day and previous-week baselines on the real dataset.
 - [ ] Train a dense TensorFlow model without leakage.
